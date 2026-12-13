@@ -245,11 +245,14 @@ body {
 }
 
 .subject-body__guide {
-  grid-column: 1 / 7;
+  grid-column: 1 / 5;
+  position: sticky;
+  top: var(--space-lg);
+  align-self: start;
 }
 
 .subject-body__topics {
-  grid-column: 8 / 13;
+  grid-column: 5 / 13;
 }
 
 .subject-body__guide,
@@ -323,6 +326,10 @@ body {
   .subject-body__guide,
   .subject-body__topics {
     grid-column: 1;
+  }
+
+  .subject-body__guide {
+    position: static;
   }
 
   .subject-link {
