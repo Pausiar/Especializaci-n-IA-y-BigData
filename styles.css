@@ -627,3 +627,26 @@ body {
     grid-column: 1 / -1;
   }
 }
+
+/* Bloques de código en los resúmenes */
+.summary-card code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--color-paper-2);
+  padding: 0 var(--space-3xs);
+}
+
+.summary-card pre {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  overflow-x: auto;
+  border-left: 2px solid var(--color-mark);
+  background: var(--color-paper-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.summary-card pre code {
+  background: none;
+  padding: 0;
+}

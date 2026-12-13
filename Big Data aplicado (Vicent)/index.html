@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Espacio de repaso de Big Data aplicado, asignatura de Vicent.">
+  <meta name="description" content="Resumen de Hadoop y Hive, casos prácticos y test autocorregible de Big Data aplicado, asignatura de Vicent.">
   <title>Big Data aplicado, Vicent | Repaso</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@
     <section class="subject-hero container" aria-labelledby="asignatura-titulo">
       <div class="subject-hero__content">
         <h1 id="asignatura-titulo">Big Data aplicado</h1>
-        <p class="lead">Aquí se reunirán los apuntes y ejercicios de la asignatura.</p>
+        <p class="lead">Examen tipo test de teoría sobre Hadoop y Hive: lo esencial, sin relleno, y un test autocorregible para ensayar.</p>
       </div>
       <div class="subject-hero__aside">
         <p class="byline">Profesor: <strong>Vicent</strong></p>
@@ -38,27 +38,328 @@
     <section class="subject-body-band" id="repaso" aria-labelledby="repaso-titulo">
       <div class="subject-body container">
         <div class="subject-body__guide">
-          <h2 id="repaso-titulo">Una rutina de repaso</h2>
-          <p>Usa este ciclo con cada tema que añadas.</p>
+          <h2 id="repaso-titulo">Plan para aprobar</h2>
+          <p>Orden recomendado, de más a menos rentable.</p>
           <ol class="steps">
             <li>
-              <h3>Lee el tema</h3>
-              <p>Identifica la idea principal y sus ejemplos.</p>
+              <h3>Memoriza las claves</h3>
+              <p>Lee «Lo que más cae» entero: cifras, nombres de ficheros, puertos y comandos.</p>
             </li>
             <li>
-              <h3>Explícalo</h3>
-              <p>Resume el concepto con tus propias palabras.</p>
+              <h3>Repasa por bloques</h3>
+              <p>Abre cada resumen y explícalo con tus palabras antes de pasar al siguiente.</p>
             </li>
             <li>
-              <h3>Practica</h3>
-              <p>Resuelve un ejercicio y revisa los errores.</p>
+              <h3>Ensaya con el test</h3>
+              <p>Haz el test completo, anota los fallos y repite solo esos temas.</p>
             </li>
           </ol>
         </div>
         <div class="subject-body__topics">
-          <h2>Temas de la asignatura</h2>
-          <p>Todavía no hay contenido publicado.</p>
-          <p class="fill" data-fill="course-topics">Añade aquí el primer tema y sus apuntes de Big Data aplicado.</p>
+          <div class="topics-intro">
+            <p class="eyebrow">Hadoop · HDFS · YARN · MapReduce · Hive</p>
+            <h2>Resumen y práctica</h2>
+            <p>Hecho a partir de los PDFs y prácticas del curso. Cada punto va al grano y lo que más suele preguntarse está al principio.</p>
+          </div>
+
+          <section class="study-section" aria-labelledby="clave-titulo">
+            <div class="section-heading">
+              <h2 id="clave-titulo">Lo que más cae</h2>
+              <p>Si solo tienes una hora, estudia esto.</p>
+            </div>
+            <div class="summary-list">
+              <details class="summary-card" open>
+                <summary>
+                  <span class="summary-card__number">★</span>
+                  <span>Cifras, ficheros y puertos para recordar</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Bloque HDFS:</strong> 128 MB. <strong>Replicación:</strong> 3 por defecto (1 en el laboratorio de un nodo). Número de bloques = fichero ÷ 128 MB redondeado hacia arriba; copias totales = bloques × replicación.</li>
+                    <li><strong>Un fichero pequeño</strong> ocupa un bloque lógico pero solo su tamaño real en disco; aun así, muchos ficheros pequeños rinden mal.</li>
+                    <li><strong>WORM:</strong> se escribe una vez y se lee muchas. Solo se puede añadir (append) o borrar; no se modifica.</li>
+                    <li><strong>Procesos:</strong> NameNode, DataNode y SecondaryNameNode (<code>start-dfs.sh</code>); ResourceManager y NodeManager (<code>start-yarn.sh</code>). Se comprueban con <code>jps</code>.</li>
+                    <li><strong>Webs:</strong> NameNode 9870 (50070 en Hadoop 2); ResourceManager 8088; NodeManager 8042. RPC de HDFS en el laboratorio: 9000; RPC del ResourceManager: 8032.</li>
+                    <li><strong>Ficheros de configuración:</strong> <code>core-site.xml</code> (fs.defaultFS), <code>hdfs-site.xml</code> (replicación y directorios), <code>mapred-site.xml</code> (mapreduce.framework.name=yarn), <code>yarn-site.xml</code> (servicios y recursos de YARN).</li>
+                    <li><strong>Metadatos:</strong> <code>fsimage</code> = foto del sistema de ficheros; <code>edits</code> = cambios posteriores; estado actual = fsimage + edits.</li>
+                    <li><strong>Hive:</strong> datos en HDFS (<code>/user/hive/warehouse</code>), esquema en el Metastore (Derby embebido en el curso). Tabla interna: el DROP borra datos y metadatos. Externa: solo metadatos.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="study-section" aria-labelledby="resumenes-titulo">
+            <div class="section-heading">
+              <h2 id="resumenes-titulo">Resúmenes por bloque</h2>
+              <p>Seis bloques, del concepto al comando. Abre cada uno para repasarlo.</p>
+            </div>
+
+            <div class="summary-list">
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">01</span>
+                  <span>Hadoop y su ecosistema</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>Hadoop es un proyecto open source de procesamiento distribuido de grandes datos sobre un clúster, con modelos de programación sencillos. Big Data es la filosofía; Hadoop, la tecnología.</li>
+                    <li>Es confiable (copias automáticas), tolerante a fallos (el fallo de hardware es la regla), escalable de forma horizontal (más nodos) y portable.</li>
+                    <li>Cuatro módulos: <strong>Common</strong> (utilidades), <strong>HDFS</strong> (almacenamiento), <strong>YARN</strong> (planificación y recursos) y <strong>MapReduce</strong> (procesamiento paralelo).</li>
+                    <li>Los sistemas de ficheros en red clásicos obligan a copiar los datos al nodo que calcula. HDFS reparte los datos y los cálculos se ejecutan donde están.</li>
+                    <li><strong>Ecosistema:</strong> Hive (SQL sobre HDFS), HBase (NoSQL columnar), Pig (Pig Latin, genera MapReduce), Sqoop (Hadoop ↔ bases relacionales), Flume (logs y streaming hacia Hadoop), ZooKeeper (coordinación), Spark (en memoria, puede ir sin Hadoop) y Ambari (instalar y monitorizar).</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">02</span>
+                  <span>HDFS: bloques, replicación y nodos</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>Los ficheros se parten en bloques de 128 MB y cada bloque se replica (3 por defecto) en nodos distintos. Añadir nodos aumenta capacidad y redundancia de forma lineal.</li>
+                    <li>Ejemplos de cálculo: 700 MB → 6 bloques (5 completos + uno de 60 MB); 600 MB con replicación 3 → 5 × 3 = 15 bloques; 1 GB → 8 bloques (7 de 128 MB + uno menor).</li>
+                    <li><strong>NameNode</strong> (maestro, uno por clúster): gestiona el espacio de nombres y los metadatos, sabe qué bloques forman cada fichero y controla el acceso. No guarda datos.</li>
+                    <li><strong>DataNode</strong> (esclavos, varios): guardan los bloques y los crean, borran o replican por orden del NameNode. Dónde está cada réplica se reconstruye con sus informes de bloques.</li>
+                    <li><strong>Secondary NameNode:</strong> hace checkpoints de los metadatos. No es una copia de seguridad activa ni sustituye al NameNode.</li>
+                    <li>Más réplicas = menos movimiento de datos y más tolerancia a fallos, pero menos espacio útil.</li>
+                    <li>En el disco del DataNode cada bloque son dos ficheros: <code>blk_N</code> (datos) y <code>blk_N_X.meta</code> (metadatos), dentro de <code>current/BP-.../finalized/subdirN</code>.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">03</span>
+                  <span>Metadatos y administración de HDFS</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>fsimage_N:</strong> instantánea de los metadatos en el último checkpoint. <strong>edits_A-B:</strong> operaciones cerradas entre las transacciones A y B (son IDs de transacción, no fechas). <strong>edits_inprogress_N:</strong> segmento en curso. <strong>VERSION:</strong> namespaceID, clusterID, blockpoolID y layoutVersion.</li>
+                    <li>El fsimage no se reescribe a cada operación porque sería caro; los cambios se anotan en edits.</li>
+                    <li><strong>Arranque del NameNode:</strong> carga el último fsimage en memoria, reaplica los edits posteriores y deja el estado actualizado.</li>
+                    <li><strong>Checkpoint:</strong> el Secondary NameNode obtiene fsimage y edits, los fusiona y devuelve un fsimage nuevo, lo que evita un histórico de edits cada vez más largo.</li>
+                    <li><strong>Checkpoint manual:</strong> <code>hdfs dfsadmin -safemode enter</code> → <code>hdfs dfsadmin -saveNamespace</code> → <code>hdfs dfsadmin -safemode leave</code>. El modo seguro es mantenimiento: no se escribe.</li>
+                    <li><strong>Administración:</strong> <code>hdfs dfsadmin -report</code> (capacidad, uso, DataNodes vivos, bloques perdidos), <code>-printTopology</code> (racks), <code>-listOpenFiles</code>.</li>
+                    <li><strong>fsck:</strong> <code>hdfs fsck /</code> da el estado (HEALTHY, bloques infrarreplicados, corruptos, perdidos). Con <code>-files -blocks -locations</code> detalla bloques y nodos de un fichero.</li>
+                    <li><strong>Snapshots</strong> (no son checkpoints): <code>hdfs dfsadmin -allowSnapshot /dir</code> → <code>hdfs dfs -createSnapshot /dir s1</code> → se ven en <code>/dir/.snapshot/s1</code>. Un fichero borrado se recupera copiándolo desde ahí con <code>-cp</code>.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">04</span>
+                  <span>Comandos HDFS e instalación</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Comandos <code>hdfs dfs</code></strong> (casi como Linux): <code>-ls</code>, <code>-mkdir</code>, <code>-put</code> / <code>-copyFromLocal</code> (local → HDFS), <code>-get</code> / <code>-copyToLocal</code> (HDFS → local), <code>-cat</code>, <code>-cp</code>, <code>-mv</code>, <code>-rm</code> (<code>-r</code> para directorios), <code>-du</code>, <code>-df</code>, <code>-setrep</code>, <code>-touchz</code>.</li>
+                    <li><strong>Instalación pseudo-distribuida:</strong> usuario <code>hadoop</code>, Hadoop en <code>/opt/hadoop</code>, JDK 8 u 11, variables <code>JAVA_HOME</code>, <code>HADOOP_HOME</code> y <code>PATH</code> en <code>.bashrc</code>.</li>
+                    <li><strong>SSH sin contraseña</strong>: <code>ssh-keygen</code> y copiar <code>id_rsa.pub</code> a <code>authorized_keys</code>, porque los scripts de arranque entran por SSH a los nodos.</li>
+                    <li><strong>core-site.xml:</strong> <code>fs.defaultFS = hdfs://nodo1:9000</code> (con el nombre del nodo, no localhost). <strong>hdfs-site.xml:</strong> <code>dfs.replication = 1</code> (un solo nodo), <code>dfs.namenode.name.dir</code> y <code>dfs.datanode.data.dir</code>.</li>
+                    <li>Primer arranque: <code>hdfs namenode -format</code> (crea <code>current/</code> en el directorio del NameNode) y después <code>start-dfs.sh</code>. Formatear de nuevo borra los metadatos.</li>
+                    <li>Probar Hadoop: <code>hadoop version</code> y el jar de ejemplos (<code>hadoop jar hadoop-mapreduce-examples-X.jar</code> sin argumento lista grep, pi, sort, wordcount, teragen...).</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">05</span>
+                  <span>YARN y MapReduce</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>MapReduce:</strong> Map convierte cada registro en pares clave-valor; el Shuffle &amp; Sort agrupa y ordena por clave y mueve datos por la red; Reduce agrega los valores de cada clave. Wordcount: map emite <code>(palabra, 1)</code> y reduce suma.</li>
+                    <li>El número de mappers depende de los splits de entrada (en general uno por bloque). Un combiner opcional agrega en el mapper para reducir el tráfico del shuffle.</li>
+                    <li><strong>Salida:</strong> directorio nuevo en HDFS (si existe, el job falla) con <code>_SUCCESS</code> y <code>part-r-0000N</code> (<code>part-m-</code> si no hay reducers).</li>
+                    <li><strong>Lanzar:</strong> <code>hadoop jar fichero.jar Clase entrada salida</code>. En Java: Mapper, Reducer y un main que configura el Job (<code>setMapperClass</code>, <code>setReducerClass</code>, clases de clave y valor, rutas).</li>
+                    <li><strong>YARN:</strong> ResourceManager (maestro, asigna recursos), NodeManager (uno por nodo, ejecuta contenedores) y ApplicationMaster (uno por aplicación). Se activa con <code>mapreduce.framework.name=yarn</code> en <code>mapred-site.xml</code> y <code>yarn.nodemanager.aux-services=mapreduce_shuffle</code> en <code>yarn-site.xml</code>.</li>
+                    <li><strong>Arranque:</strong> <code>start-yarn.sh</code>; servidor de histórico en Hadoop 3: <code>mapred --daemon start historyserver</code> (Hadoop 2: <code>mr-jobhistory-daemon.sh start historyserver</code>).</li>
+                    <li><strong>Comandos <code>yarn</code>:</strong> <code>application -list</code>, <code>-status ID</code>, <code>-kill ID</code>; <code>node -list</code>; <code>applicationattempt -list ID</code>; <code>container -list ID</code>. Cola con <code>-Dmapred.job.queue.name=...</code>.</li>
+                    <li><strong>Error 143</strong> (contenedor muerto por memoria virtual): <code>yarn.nodemanager.vmem-check-enabled=false</code>. Si faltan clases, se define <code>yarn.application.classpath</code>.</li>
+                    <li><strong>Streaming:</strong> cualquier ejecutable sirve de mapper/reducer (<code>-mapper 'cut -f 2 -d ,' -reducer 'uniq'</code>). Con <code>-D mapred.reduce.tasks=0</code> solo hay mapper y sale un fichero por mapper. En Python, el reducer lee líneas ya ordenadas por clave y acumula mientras la clave no cambia.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">06</span>
+                  <span>Hive</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>Hive da una vista de base de datos sobre HDFS con HiveQL, sin Java ni MapReduce a mano. Nació para lotes y hoy puede usar Tez o Spark en vez de MapReduce.</li>
+                    <li><strong>Metastore:</strong> repositorio de metadatos de Hive (tablas, columnas, ubicaciones). Modos: <em>embebido</em> (Derby en la misma JVM), <em>local</em> (BD externa por JDBC) y <em>remoto</em> (servicio aparte, para varios clientes: CLI, Beeline, HiveServer).</li>
+                    <li><strong>Instalación del curso:</strong> Hive 2.3.2 en <code>/opt/hadoop/hive</code>, <code>HIVE_HOME</code>, directorios <code>/tmp</code> y <code>/user/hive/warehouse</code> en HDFS con <code>chmod g+w</code>, y <code>schematool -dbType derby -initSchema</code>.</li>
+                    <li><strong>Tipos básicos:</strong> TINYINT 8 bits, SMALLINT 16, INT 32, BIGINT 64, FLOAT 32, DOUBLE 64, BOOLEAN, STRING, TIMESTAMP. <strong>Complejos:</strong> ARRAY (mismo tipo), MAP (clave-valor) y STRUCT (campos con nombre y tipos distintos).</li>
+                    <li><strong>DDL:</strong> CREATE / DROP / ALTER / USE (bases, tablas, vistas). <strong>DML:</strong> LOAD, INSERT, UPDATE, DELETE, MERGE.</li>
+                    <li><strong>Formato de texto:</strong> <code>ROW FORMAT DELIMITED FIELDS TERMINATED BY ','</code>; en tablas con colecciones también <code>COLLECTION ITEMS TERMINATED BY</code> y <code>MAP KEYS TERMINATED BY</code>.</li>
+                    <li><strong>Interna vs externa:</strong> la interna vive en <code>/user/hive/warehouse/bd.db/tabla</code> y su DROP borra datos y metadatos. La externa (<code>CREATE EXTERNAL TABLE ... LOCATION '/ruta'</code>) deja los datos fuera y su DROP solo borra metadatos.</li>
+                    <li><strong>Carga:</strong> <code>LOAD DATA LOCAL INPATH '/ruta' INTO TABLE t</code> (fichero local) o sin <code>LOCAL</code> (ruta de HDFS). <code>OVERWRITE</code> sustituye lo que hubiera.</li>
+                    <li><strong>SELECT:</strong> <code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT</code>. <code>ORDER BY</code> es global; <code>SORT BY</code> ordena por reducer; <code>DISTRIBUTE BY</code> reparte; <code>CLUSTER BY</code> = distribuir + ordenar. JOIN, LEFT OUTER JOIN y funciones (matemáticas, texto, fecha, condicionales) como en SQL.</li>
+                    <li><strong>Desde terminal:</strong> <code>hive -e "consulta"</code>, <code>hive -f script.hql</code>, <code>hive -S</code> (silencioso). Exportar: <code>INSERT OVERWRITE LOCAL DIRECTORY '/tmp/datos' ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' SELECT ...</code>.</li>
+                    <li>Los INSERT y las consultas con agregaciones o joins lanzan un trabajo MapReduce; un <code>SELECT *</code> simple solo lee el fichero.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="study-section" aria-labelledby="practicos-titulo">
+            <div class="section-heading">
+              <h2 id="practicos-titulo">Casos prácticos resueltos</h2>
+              <p>Los ejercicios del curso con su solución, para saber leer y escribir comandos.</p>
+            </div>
+
+            <div class="summary-list">
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">A</span>
+                  <span>Ventas por país con Hive</span>
+                </summary>
+                <div class="summary-card__body">
+                  <p>Fichero <code>ventas.csv</code> con id, fecha, país, producto, categoría, precio, cantidad e ingresos. Crear la tabla, cargarla y consultar.</p>
+                  <pre><code>CREATE TABLE ventas (
+  id INT, fecha STRING, pais STRING, producto STRING,
+  categoria STRING, precio DOUBLE, cantidad INT, ingresos DOUBLE)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
+
+LOAD DATA LOCAL INPATH '/tmp/ventas.csv' INTO TABLE ventas;
+
+SELECT * FROM ventas LIMIT 5;
+
+SELECT pais, SUM(ingresos) AS total
+FROM ventas GROUP BY pais ORDER BY total DESC LIMIT 10;
+
+SELECT * FROM ventas WHERE ingresos &gt; 1000;
+
+INSERT OVERWRITE LOCAL DIRECTORY '/tmp/ventas_altas'
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+SELECT * FROM ventas WHERE ingresos &gt; 1000;</code></pre>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">B</span>
+                  <span>Join de dos tablas</span>
+                </summary>
+                <div class="summary-card__body">
+                  <p>Tabla <code>productos</code> (nomproducto, categoria, proveedor). Ingresos totales por categoría y proveedor uniendo por producto.</p>
+                  <pre><code>CREATE TABLE productos (
+  nomproducto STRING, categoria STRING, proveedor STRING)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
+
+LOAD DATA LOCAL INPATH '/tmp/productos.csv' INTO TABLE productos;
+
+SELECT p.categoria, p.proveedor, SUM(v.ingresos) AS total
+FROM ventas v JOIN productos p ON (v.producto = p.nomproducto)
+GROUP BY p.categoria, p.proveedor;</code></pre>
+                  <p>Fíjate en que ambas tablas tienen una columna «categoría»: hay que cualificarla con el alias.</p>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">C</span>
+                  <span>Tabla interna frente a externa</span>
+                </summary>
+                <div class="summary-card__body">
+                  <pre><code>CREATE EXTERNAL TABLE empleados_external (
+  name STRING, work_place ARRAY&lt;STRING&gt;,
+  sex_age STRUCT&lt;sex:STRING, age:INT&gt;,
+  skills_score MAP&lt;STRING,INT&gt;,
+  depart_title MAP&lt;STRING,ARRAY&lt;STRING&gt;&gt;)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+COLLECTION ITEMS TERMINATED BY ','
+MAP KEYS TERMINATED BY ':'
+LOCATION '/ejemplo/empleados';
+
+DROP TABLE empleados_external;   -- los datos de /ejemplo/empleados siguen en HDFS
+DROP TABLE empleados_internal;   -- se borra también su carpeta del warehouse</code></pre>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">D</span>
+                  <span>Flujo HDFS + wordcount</span>
+                </summary>
+                <div class="summary-card__body">
+                  <pre><code>hdfs dfs -mkdir /practicas
+hdfs dfs -put /tmp/palabras.txt /practicas
+hdfs dfs -ls /practicas
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.6.jar \
+  wordcount /practicas /salida1
+hdfs dfs -ls /salida1                  # _SUCCESS y part-r-00000
+hdfs dfs -cat /salida1/part-r-00000    # palabra y recuento
+hdfs fsck /practicas -files -blocks -locations</code></pre>
+                </div>
+              </details>
+
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">E</span>
+                  <span>Snapshot y recuperación</span>
+                </summary>
+                <div class="summary-card__body">
+                  <pre><code>hdfs dfs -mkdir /datos4
+hdfs dfs -put /tmp/f1.txt /datos4
+hdfs dfsadmin -allowSnapshot /datos4
+hdfs dfs -createSnapshot /datos4 s1
+hdfs dfs -rm /datos4/f1.txt                         # borrado accidental
+hdfs dfs -cp /datos4/.snapshot/s1/f1.txt /datos4/   # recuperado</code></pre>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="quiz" id="test" aria-labelledby="test-titulo">
+            <div class="section-heading">
+              <p class="eyebrow">101 preguntas · seis temas</p>
+              <h2 id="test-titulo">Test de repaso</h2>
+              <p>Elige una respuesta, compruébala y continúa. Practica un tema concreto o haz el test completo.</p>
+            </div>
+
+            <div class="quiz__toolbar">
+              <label for="filtro-tema">Tema</label>
+              <select id="filtro-tema">
+                <option value="todos">Todos los temas</option>
+                <option value="0">1 · Hadoop y su ecosistema</option>
+                <option value="1">2 · HDFS: bloques, replicación y nodos</option>
+                <option value="2">3 · Metadatos y administración de HDFS</option>
+                <option value="3">4 · Comandos HDFS e instalación</option>
+                <option value="4">5 · YARN y MapReduce</option>
+                <option value="5">6 · Hive</option>
+              </select>
+              <p id="progreso-test" class="quiz__progress"></p>
+            </div>
+
+            <p id="puntuacion-test" class="quiz__score" role="status" aria-live="polite"></p>
+
+            <form id="formulario-test" class="quiz__form">
+              <fieldset class="quiz__fieldset">
+                <legend id="pregunta-test"></legend>
+                <p id="tema-pregunta" class="quiz__topic"></p>
+                <div id="opciones-test" class="quiz__options"></div>
+              </fieldset>
+              <p id="feedback-test" class="quiz__feedback" role="status" aria-live="polite"></p>
+              <div class="quiz__actions">
+                <button class="button button--secondary" id="anterior-test" type="button">Anterior</button>
+                <button class="button" id="comprobar-test" type="button">Comprobar</button>
+                <button class="button button--secondary" id="siguiente-test" type="button">Siguiente</button>
+              </div>
+            </form>
+
+            <button class="button button--secondary" id="reiniciar-test" type="button">Reiniciar test</button>
+            <noscript><p class="quiz__feedback">Activa JavaScript para responder y corregir el test.</p></noscript>
+          </section>
         </div>
       </div>
     </section>
@@ -70,5 +371,6 @@
       <a class="footer-link" href="https://github.com/Pausiar/Especializaci-n-IA-y-BigData">Ver el repositorio</a>
     </div>
   </footer>
+  <script src="test.js"></script>
 </body>
 </html>
