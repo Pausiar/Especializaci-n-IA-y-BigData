@@ -27,7 +27,7 @@
     <section class="subject-hero container" aria-labelledby="asignatura-titulo">
       <div class="subject-hero__content">
         <h1 id="asignatura-titulo">Sistemas de Big Data</h1>
-        <p class="lead">Resúmenes y test autocorregible de los cinco documentos de la asignatura.</p>
+        <p class="lead">Resúmenes, preguntas teóricas y test autocorregible de los cinco documentos y del examen de prueba.</p>
       </div>
       <div class="subject-hero__aside">
         <p class="byline">Profesora: <strong>Verónica</strong></p>
@@ -59,7 +59,7 @@
           <div class="topics-intro">
             <p class="eyebrow">Curso 2026/27 · cinco documentos</p>
             <h2>Resumen y práctica</h2>
-            <p>Una visión rápida de cada documento y 100 preguntas para comprobar lo aprendido.</p>
+            <p>Una visión rápida de cada documento, preguntas teóricas con respuesta modelo y 125 preguntas test para comprobar lo aprendido.</p>
           </div>
 
           <section class="study-section" aria-labelledby="resumenes-titulo">
@@ -82,6 +82,7 @@
                     <li>Volumen, velocidad y variedad son las tres primeras V; veracidad y valor completan las 5V; visualización y viralidad amplían el modelo a las 7V.</li>
                     <li>El sistema se organiza en cuatro capas: adquisición, procesamiento o transformación, almacenamiento distribuido y análisis o visualización.</li>
                     <li>El objetivo es recoger, almacenar, procesar, analizar y visualizar datos para convertirlos en información útil.</li>
+                    <li>Una fuente de datos es el sistema que genera o almacena el dato (ERP, sensores, cámara), no una entidad como «cliente» o «pieza». Entidad ≠ fuente. De cada fuente se indica qué dato genera, su tipo (estructurado, semiestructurado o no estructurado) y su frecuencia concreta.</li>
                   </ul>
                 </div>
               </details>
@@ -98,6 +99,7 @@
                     <li>La burbuja tiene coste O(n²). Cuando n es enorme domina el término que más crece, y el crecimiento exponencial acaba superando a cualquier polinomio.</li>
                     <li>En el ejemplo RSA, un año permite factorizar una clave de 2¹⁷ cifras; duplicar la velocidad solo eleva el límite a 2²², es decir, cinco cifras más.</li>
                     <li>El escalado horizontal añade nodos interconectados: divide el problema, procesa en paralelo y combina resultados, como en MapReduce.</li>
+                    <li>Con n datos repartidos entre K ordenadores, el coste es n/K + K: n/K es el trabajo de cada nodo y K es juntar los K resultados. Con n = 10.000, K = 10 da 1.010 operaciones, K = 100 da 200, K = 1.000 da 1.010 y K = 10.000 da 10.001. El mínimo está en K = √n; más ordenadores empeoran el cálculo porque el término K acaba dominando.</li>
                     <li>El documento presenta Parquet, Avro y ORC como formatos optimizados. El Data Warehouse usa esquema en escritura; el Data Lake conserva formatos originales y usa esquema en lectura; el Data Mart es un subconjunto especializado.</li>
                   </ul>
                 </div>
@@ -115,6 +117,8 @@
                     <li>Para una media distribuida, cada nodo calcula suma y conteo; Reduce suma ambos totales antes de dividir, sin promediar medias parciales.</li>
                     <li>Shuffle es la fase que principalmente mueve datos por la red. Con 1 TB entre 20 nodos, cada nodo lee 50.000 MB: 250 segundos desde disco a 200 MB/s y 5 segundos desde RAM a 10.000 MB/s.</li>
                     <li>HDFS almacena y MapReduce procesa. Hadoop escribe y lee intermedios en disco; Spark los mantiene en memoria, salvo desbordamiento, y admite batch y streaming.</li>
+                    <li>Un plan de ejecución se lee de abajo arriba: Scan, Filter, Project, agregación parcial, shuffle (Exchange Sink y Source) y agregación final. El parámetro hashpartitioning(clave) reparte las filas por el hash de la clave, de modo que todas las de una clave llegan al mismo nodo.</li>
+                    <li>La agregación parcial reduce las filas antes del shuffle: filas = grupos. Con 10 líneas y 8 nodos, cada nodo envía como máximo 10 filas y el groupBy final devuelve 10, no 120.000.</li>
                     <li>El Driver convierte el código en tareas, los Executors procesan particiones y el gestor asigna recursos. Databricks es la plataforma que rodea al motor Spark.</li>
                   </ul>
                 </div>
@@ -132,6 +136,8 @@
                     <li>La carga completa reemplaza todos los datos y es más sencilla; la incremental incorpora registros nuevos o modificados y resulta más eficiente, aunque más compleja.</li>
                     <li>Batch trabaja con lotes; streaming permite resultados parciales sin esperar todos los datos; tiempo real añade un plazo obligatorio y prohíbe perder datos.</li>
                     <li>La latencia es el tiempo entre generar un dato y obtener su resultado. Spark implementa streaming mediante microbatches.</li>
+                    <li>Al decidir una arquitectura se responde «Elijo… porque… (con datos del caso)… inconveniente concreto». Un aviso en menos de 10 s con lecturas por segundo exige streaming; su inconveniente es la complejidad y el coste de un sistema siempre activo. Las fotos que se conservan 5 años van a un Data Lake, con imagen original y metadatos, y sin gobernanza acaba siendo un data swamp.</li>
+                    <li>Para recalcular años anteriores con un criterio nuevo hacen falta los datos originales conservados. Lambda lo resuelve con su capa batch, a costa de mantener dos lógicas; Kappa reproduce los eventos conservados en un único flujo.</li>
                     <li>Lambda combina batch histórico, speed de baja latencia y serving. Kappa usa un único flujo continuo y reprocesa el histórico reproduciendo eventos; simplifica la lógica, pero exige conservarlos.</li>
                   </ul>
                 </div>
@@ -148,6 +154,9 @@
                     <li>La gobernanza establece políticas, procesos y roles para garantizar disponibilidad, integridad, seguridad y cumplimiento normativo; sin ella, un Data Lake puede convertirse en un data swamp.</li>
                     <li>El propietario responde del valor y las decisiones; el custodio, del almacenamiento, la calidad y la seguridad; el analista o usuario obtiene valor del dato.</li>
                     <li>Las dimensiones de calidad son completitud, unicidad, consistencia, exactitud o precisión y actualización. Los metadatos describen los datos y el linaje registra su recorrido.</li>
+                    <li>Una regla de calidad se justifica con números y unidades. Con 25.000 lecturas y un máximo del 2 % se toleran 500 filas incorrectas; 750 temperaturas negativas más 250 sin código de línea suman 1.000 (4 %), así que la regla no se cumple.</li>
+                    <li>Cada fallo se asocia a una dimensión y a una decisión. Una temperatura negativa en un horno en marcha falla la exactitud y no se puede corregir porque se desconoce el valor real; un código de línea ausente falla la completitud. La limpieza se hace en Transform: Extract copia sin tocar y en Load los datos ya llegan limpios.</li>
+                    <li>Ante un sensor mal calibrado, la gobernanza avisa al propietario y al custodio, define una regla con valores (por ejemplo, temperatura mayor que 0 °C en un horno en marcha, con un máximo del 2 % de errores) y deja registrada la incidencia en metadatos y linaje.</li>
                     <li>Los controles usan métricas y alertas. En FL Logistics se propone un mínimo del 98 % con fecha de entrega informada o un descarte máximo del 2 %.</li>
                     <li>La misión limpia 153.000 pedidos en este orden: duplicados, texto, entregados sin retraso y valores imposibles; después los guarda en Parquet y comprueba las filas.</li>
                   </ul>
@@ -156,9 +165,187 @@
             </div>
           </section>
 
+          <section class="study-section" id="teoricas" aria-labelledby="teoricas-titulo">
+            <div class="section-heading">
+              <p class="eyebrow">12 preguntas · examen de prueba, caso Cerámicas Pamesón</p>
+              <h2 id="teoricas-titulo">Preguntas teóricas</h2>
+              <p>Basadas en el examen de prueba. En las decisiones responde con «Elijo… porque… (con datos del caso)… inconveniente concreto»: se valora razonar, no solo acertar. Abre cada pregunta para ver la respuesta modelo.</p>
+            </div>
+
+            <div class="summary-list">
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">01</span>
+                  <span>Identifica las fuentes de datos del caso: qué dato genera cada una, su tipo y su frecuencia. ¿Son los clientes y las piezas fuentes de datos?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Sensores del horno:</strong> lecturas de temperatura; estructurado o semiestructurado (valor con marca de tiempo); frecuencia muy alta, una lectura por segundo.</li>
+                    <li><strong>Cámara de inspección:</strong> imagen de cada pieza; no estructurado; una imagen por pieza al final de la línea.</li>
+                    <li><strong>ERP:</strong> pedidos de los clientes; estructurado, en tablas; exportación por lotes cada noche.</li>
+                    <li><strong>Clientes y piezas no son fuentes.</strong> Son entidades de las que se obtienen datos. La fuente es el sistema que los genera o almacena: ERP, sensores o cámara. Entidad ≠ fuente de datos.</li>
+                    <li>Error típico: poner una frecuencia demasiado genérica («alta»). Indica cuántas lecturas o ficheros llegan y cada cuánto.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">02</span>
+                  <span>Si la temperatura de un horno se sale de rango hay que avisar al operario y parar la línea en menos de 10 segundos. ¿Cómo procesas las lecturas?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Elijo</strong> streaming (tiempo real) sobre las lecturas según llegan.</li>
+                    <li><strong>Porque</strong> llega una lectura por segundo y el plazo es de 10 s. Un batch nocturno avisaría cuando el material ya estuviera dañado. Hay que citar el plazo de 10 s.</li>
+                    <li><strong>Inconveniente:</strong> es más complejo y caro, porque el sistema debe estar siempre activo y no puede perder lecturas. En Spark, los microbatches añaden una pequeña latencia.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">03</span>
+                  <span>La empresa quiere guardar las fotos de las piezas durante 5 años por si hay reclamaciones. ¿Dónde las guardas?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Elijo</strong> un Data Lake, conservando la imagen original junto con metadatos: fecha, línea y pieza.</li>
+                    <li><strong>Porque</strong> las fotos son datos no estructurados y el lago guarda el formato original con esquema en lectura. Un Data Warehouse exige esquema en escritura. Además, el almacenamiento distribuido es barato para 5 años de imágenes.</li>
+                    <li><strong>Inconveniente:</strong> sin metadatos ni gobernanza se convierte en un data swamp, donde no se localiza qué foto es cuál. El volumen crece sin parar y consultar es más lento que en un Data Warehouse.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">04</span>
+                  <span>Dentro de un año cambia el criterio para decir que una pieza es defectuosa y hay que recalcular los 3 años anteriores. ¿Qué arquitectura usas y cómo recalculas? ¿Necesitas haber conservado algo?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Elijo</strong> Lambda: la capa batch recalcula todo el histórico con el criterio nuevo y la capa speed sigue dando baja latencia. Kappa también vale: reproduce los eventos conservados por el mismo flujo.</li>
+                    <li><strong>Porque</strong> el recálculo se hace sobre los datos originales de los 3 años. Sin ellos no se puede recalcular nada: es imprescindible haberlos conservado, por ejemplo en el Data Lake o en el log de eventos.</li>
+                    <li><strong>Inconveniente:</strong> Lambda obliga a mantener dos lógicas, batch y speed, que deben dar el mismo resultado. Kappa exige conservar los eventos tanto tiempo como se quiera poder reprocesar, y reprocesar 3 años es costoso.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">05</span>
+                  <span>Calculas la temperatura media con n = 10.000 lecturas repartidas entre K ordenadores. Operaciones = n/K + K. Completa la tabla y explica qué K tarda menos y por qué empeora con muchos ordenadores.</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>K = 10: 1.000 + 10 = <strong>1.010</strong>. K = 100: 100 + 100 = <strong>200</strong>. K = 1.000: 10 + 1.000 = <strong>1.010</strong>. K = 10.000: 1 + 10.000 = <strong>10.001</strong>.</li>
+                    <li>Con <strong>K = 100</strong> se tarda menos: es el mínimo de n/K + K, en K = √n = 100.</li>
+                    <li>De K = 100 a K = 10.000 las operaciones suben de 200 a 10.001, unas 50 veces más. <strong>La causa:</strong> n/K baja al repartir, pero el término K, juntar los K resultados parciales al final, crece con K y acaba dominando.</li>
+                    <li>Analogía: añadir más personas a una tarea no la acelera siempre, porque coordinarlas cuesta cada vez más.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">06</span>
+                  <span>Plan de ejecución de Spark: ¿entre qué operaciones se produce el shuffle y qué parámetro indica cómo se reparten los datos?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <pre><code>Op. 1) PhotonGroupingAgg(keys=[linea], finalmerge_count, finalmerge_avg)
+Op. 2)  +- PhotonShuffleExchangeSource
+Op. 3)     +- PhotonShuffleExchangeSink hashpartitioning(linea, …)
+Op. 4)        +- PhotonGroupingAgg(keys=[linea], partial_count, partial_avg)
+Op. 5)           +- PhotonProject [linea, temperatura]
+Op. 6)              +- PhotonFilter (fecha = 2026-11-29)
+Op. 7)                 +- PhotonScan parquet [linea, fecha, temperatura]</code></pre>
+                  <ul>
+                    <li>El plan se lee de abajo arriba. El shuffle es el Exchange, las operaciones <strong>3 (Sink) y 2 (Source)</strong>, entre la agregación parcial (Op. 4) y la agregación final (Op. 1).</li>
+                    <li>El parámetro es <strong>hashpartitioning(linea, …)</strong>: reparte las filas por el hash de la clave línea. Todas las filas de una misma línea llegan al mismo nodo.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">07</span>
+                  <span>¿Por qué hace falta el shuffle para calcular la temperatura media por línea?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>Las 120.000 lecturas están repartidas entre 8 nodos y cada nodo tiene lecturas de todas las líneas.</li>
+                    <li>Para calcular la media definitiva de una línea hay que <strong>reunir en un mismo nodo los datos de cada línea</strong>. Eso es lo que hace el shuffle, agrupando por la clave.</li>
+                    <li>No sirve decir que es para «formatear el dato»: el shuffle no cambia el formato, mueve datos por la red.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">08</span>
+                  <span>Antes de ejecutar, predice cuántas filas devolverá el groupBy de línea. Con unas 15.000 lecturas por nodo, ¿cuántas filas como máximo envía cada nodo por la red tras la agregación parcial?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>El groupBy devuelve <strong>10 filas</strong>, una por línea de producción. Filas = grupos, no 120.000.</li>
+                    <li>Tras la agregación parcial (Op. 4), cada nodo tiene como máximo <strong>10 filas</strong>, una por línea, en lugar de 15.000. Entre los 8 nodos se envían como mucho 80 filas.</li>
+                    <li>Por eso la agregación parcial antes del shuffle reduce tanto el tráfico de red.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">09</span>
+                  <span>Se han cargado 25.000 lecturas. 750 tienen temperatura negativa y 250 no traen código de línea, sin solaparse. La regla tolera como máximo un 2 % de filas incorrectas. ¿Se cumple? Justifícalo con números y unidades.</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>El 2 % de 25.000 lecturas son <strong>500 lecturas</strong> como máximo.</li>
+                    <li>Las filas incorrectas son 750 + 250 = <strong>1.000 lecturas</strong>, es decir, un 4 %.</li>
+                    <li>1.000 &gt; 500, así que <strong>no se cumple</strong> la regla. Hay que citar siempre las unidades: lecturas y %.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">10</span>
+                  <span>Para cada fallo, indica qué dimensión de calidad falla y qué haces (corregir, descartar o avisar) y por qué.</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>Temperatura negativa (−5 °C con el horno en marcha):</strong> falla la <em>exactitud</em>. No se puede corregir, porque no se conoce la temperatura real, así que se descarta la lectura. Si se repite en un sensor, se avisa de que puede estar mal calibrado.</li>
+                    <li><strong>Lectura sin código de línea:</strong> falla la <em>completitud</em>. Si el sensor permite deducir la línea, se completa con una tabla maestra; si no, se descarta.</li>
+                    <li>En la corrección del examen, indicar solo la dimensión de la exactitud y olvidar la de completitud restó puntos. Nombra una dimensión por cada fallo.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">11</span>
+                  <span>¿En qué fase del ETL limpias estos 1.000 registros erróneos y por qué ahí? ¿Qué pasa con ellos en las otras dos fases?</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li>Se limpian en <strong>Transform</strong>, que es la fase donde se corrigen, filtran y descartan los datos.</li>
+                    <li><strong>Extract:</strong> copia los datos de la fuente tal cual, así que los 1.000 registros erróneos todavía están ahí. No se limpia en Extract.</li>
+                    <li><strong>Load:</strong> solo carga en el destino lo que ha salido de Transform; los registros descartados ya no llegan, o se guardan aparte como rechazados.</li>
+                    <li>En un ELT el orden cambia: se carga primero y se limpia después en el destino.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="summary-card">
+                <summary>
+                  <span class="summary-card__number">12</span>
+                  <span>Casi todos los errores de temperatura salen del horno de la línea 3, que tiene el sensor mal calibrado. Explica qué hace la gobernanza en este caso, más allá de limpiar: a quién avisas, qué regla comprobarías (con valores) y qué dejas registrado.</span>
+                </summary>
+                <div class="summary-card__body">
+                  <ul>
+                    <li><strong>A quién se avisa:</strong> al propietario del dato, el responsable de producción del horno, y al custodio, el equipo técnico o de mantenimiento del sensor para que lo recalibre.</li>
+                    <li><strong>Regla con valores:</strong> por ejemplo, un horno en marcha no puede dar temperaturas menores que 0 °C, y no más del 2 % de lecturas erróneas por sensor y día. Si se supera, se genera una alerta.</li>
+                    <li><strong>Qué se registra:</strong> la incidencia en metadatos y linaje: sensor, línea 3, fecha, porcentaje de lecturas erróneas, acción tomada, a quién se avisó y cuándo se recalibró.</li>
+                    <li>Falta de puntos típica: no dar una regla con valores concretos.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
           <section class="quiz" id="test" aria-labelledby="test-titulo">
             <div class="section-heading">
-              <p class="eyebrow">100 preguntas · 20 por tema</p>
+              <p class="eyebrow">125 preguntas · 25 por tema</p>
               <h2 id="test-titulo">Test de repaso</h2>
               <p>Elige una respuesta, compruébala y continúa. Puedes practicar un tema concreto o hacer el test completo.</p>
             </div>
